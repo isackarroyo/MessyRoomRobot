@@ -36,6 +36,6 @@ Our design goals were for the robot to (1) stay on the field by detecting the bl
 Write your technical takeaways here...
 
 ## 7. Media and Documentation
-* [Link to my Arduino Code](paste-url-here)
+* [Link to my Arduino Code]([paste-url-here](https://github.com/isackarroyo/MessyRoomRobot/blob/main/moveandping.ino))
 * [Link to my CAD Files](paste-url-here)
 * [Link to Demo Video](paste-url-here)
