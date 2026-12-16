@@ -22,7 +22,7 @@ After compiling enough measurements to have an average reading of the red, blue,
 Finally, I added an Ultrasonic sensor on a scanning servo motor as a detection system for opponents' robots. The servo motor was programmed to rotate from 60 to 120 degrees, and stop when the sensor detects and object closer than 30 cm. This would be indicated by a green LED lighting up and would turn off after five missing of the ultrasonic sensors not detecting any object in front of it. I made this accessory code to only to report when an object is detected and to not have any influence over steering or movement of the robot. All of these features would be tested multiple times in different positions and scenarios to ensure our code would allow our robot to work how we wanted it to. 
 
 ## 4. Sensing and Control Strategy
-Write your sensing/control work here...
+When implementing these sensors, I was in charge with recording the initial reading, refining these values so they are clear and differentiable, then coding the navigation and control algorithms. 
 
 ## 5. Testing and Performance
 Write your test results here...
