@@ -29,8 +29,15 @@ When implementing these sensors, I was in charge with recording the initial read
 - Control Priority: The program checks things in order. The 60-second match timer is first, then border detection, then the opponent-color response, then a periodic sweep turn, and otherwise driving forward. Border detection comes first because a robot that leaves the field, and wastes time it risks losing the match, so no other reaction can override it. The reactions are timed. For example, the robot reverses for a set time and then pivots until both QTIs read white.
 
 ## 5. Testing and Performance
-Our design goals were for the robot to (1) stay on the field by detecting the black border, (2) identify its home half and the opponent's half, (3) run autonomously for 60 seconds, and (4) clear cubes from its side. We tested each system separately and then together.
+Our design goals were for the robot to stay on the field by detecting the black border, identify its home half and the opponent's half, run autonomously for the full 60 seconds after the 3-second start delay, and clear cubes from its side. We tested each system on its own first and then together on the official play board.
 
+For border detection, we placed the robot at different positions and angles near the edge and watched whether it reversed far enough and pivoted away without touching the border again. We adjusted the reverse and pivot times after each round until the reaction wasted little time. The final settings kept in the robot when it came to border detection was that it would reverse for 0.8 seconds and pivot ranging from 0.4 to 1.2 seconds, I designed it this way to guarantee that the robot clears the border. To confirm priority, we put the robot in positions where the border and color sensors could conflict, and the QTI reaction always took priority.
+
+For color detection, we averaged readings of red, blue and black on the board and in the classroom, and used those as references. Classroom lighting changed the readings noticeably, so the final measurements had to be taken in the same conditions we would compete in.
+
+We also tested the ultrasonic scan and LED with objects at several distances and positions. The servo sweeps from 60 to 120 degrees, stops when an object is closer than 30 cm, and the LED stays on until five missed readings. This accessory only reports and doesn't change the movement. When testing the Ultrasonic sensor, we were able to confirm an object is detectable with 25 cm and would vary depending on the size and angle of the object. 
+
+At the competition on December 7 and December 9, our record was 5 wins and 1 loss, with the loss coming in the Semi-Finals of the competition due one of the wires for the QTI sensor coming unplugged during the previous match and no one in my group noticing. During the competition however we notice some irregular movements one being random pivots when no detections decisions should have been made, and when detecting borders the robot would sometimes pivot towards the border I am not sure why exactly and wish we had more time with the robot to investigate. Compared with our goals, the robot exceeds these goals of staying on the field, identifying the field halves, and clearing cubes from its own half. 
 
 ## 6. Reflection
 Write your technical takeaways here...
