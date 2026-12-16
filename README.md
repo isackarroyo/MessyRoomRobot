@@ -29,7 +29,8 @@ When implementing these sensors, I was in charge with recording the initial read
 - Control Priority: The program checks things in order. The 60-second match timer is first, then border detection, then the opponent-color response, then a periodic sweep turn, and otherwise driving forward. Border detection comes first because a robot that leaves the field, and wastes time it risks losing the match, so no other reaction can override it. The reactions are timed. For example, the robot reverses for a set time and then pivots until both QTIs read white.
 
 ## 5. Testing and Performance
-From our test results we were able to successfully detect the black borders, identify its starting home color and opponent's color, maneuver around the board where it would push the foam cubes on to the opponent's side while staying in the playing field, and operate within the 60-second time frame. When testing these sensors together and seeing how the robot would move and respond in real-time, I created different codes each with small changes in speed, pivot times, and reverse times to see what works best. Some of these codes had to actually be eliminated because they moved so rapidly that either sensors would fall or become loose and in some cases the batteries would fall out of the battery case. 
+Our design goals were for the robot to (1) stay on the field by detecting the black border, (2) identify its home half and the opponent's half, (3) run autonomously for 60 seconds, and (4) clear cubes from its side. We tested each system separately and then together.
+
 
 ## 6. Reflection
 Write your technical takeaways here...
