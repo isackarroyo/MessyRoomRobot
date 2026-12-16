@@ -4,6 +4,9 @@ Arduino code for an autonomous cube-clearing robot, built for the EGME 456 Messy
 ## 1. Project Introduction
 The Messy Room Competition asks each team to build an autonomous robot that clears cubes from its half of a 4 ft × 4 ft field. The winner was decided by who had fewer cubes left on its half after 60 seconds. The field has a 2 inch black border and is split into red and blue halves. The robot must detect the border and its own half, and it must show an offensive strategy. 
 
+front view.jpg
+*Front view of the autonomous cube-clearing robot featuring the front plow and servo-mounted ultrasonic sensor.*
+
 ## 2. System Overview
 - Mechanical: To majority of the mechanical components used for this project came from the Parallax Board of Education Shield Bot Kit. With the components consisting of two continuous servo motors for the wheels, the aluminum chassis, then a custom designed sled, a 5-cell AA battery case, and finally a servo motor from our own Arduino Kit. The continuous servo motors were used as the driver for the wheels, the aluminum chassis is where we attached all components too, the servo motor would be used to mount the Ultrasonic sensor on. With the entire assembly being required to be with an 8 in x 8 in dimension, not fitting within this dimension would prevent us from competing in the competition. 
 - Electronics: All electronic sensors also came from the Parallax Kit, with the components being two QTI sensors, one QY-31 color sensor, and an Ultrasonic sensor. The QTI sensors would be used to detect the 2 in black border, the QY-31 color sensor was used to differentiate the starting color side from the opponent's color, and the Ultrasonic sensor would be used to detect opponents' robots when nearby. 
