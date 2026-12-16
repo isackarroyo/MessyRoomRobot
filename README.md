@@ -37,5 +37,5 @@ Write your technical takeaways here...
 
 ## 7. Media and Documentation
 * [Arduino Control Code](https://github.com/isackarroyo/MessyRoomRobot/blob/main/moveandping.ino)
-* [SolidWorks Engineering Drawing (PDF)](paste-your-drawing-url-here)
+* [SolidWorks Engineering Drawing (PDF)](https://github.com/isackarroyo/MessyRoomRobot/blob/main/frontbladeshort.SLDPRT)
 * [Robot Competition Demo Video](paste-your-video-url-here)
