@@ -11,7 +11,13 @@ The Messy Room Competition asks each team to build an autonomous robot that clea
 - How it Fits Together: The sensors would feed one priority loop. With the border detection coming first, followed by detecting opponents color, then be able to reverse for a set amount of time then pivot according to what has been detected. The robot otherwise drives forward, and the Ultrasonic scan only lights the LED and never steers the robot's movement.  
 
 ## 3. Design & Development Process
-Write your process here...
+The design and development of our robot had many changes due to unknown limitations when beginning this project. When first starting we had desired for a pre-planned movement where our robot would move in precious sweeps and turns. This was found to be difficult due to our initial limitations in coding in Arduino IDE. Followed by the numerous testings needed for each individual sensor and the CAD design of the front sled being very time consuming. When designing the robot, we then wanted to ensure it could complete the basics of being able to drive forward, reverse, and turn, then being able to identify the black borders and the different color using the QTI and QY-31 color sensor. 
+
+First, we began with the drive system by testing two Parallax motors and ensuring they are able to complete basic commands of driving forward, reversing and turning to our desired movements, it is also important to note that we can program the speed of the motors including how we want the pivot motion to be during the competition. When designing the code, we would take test codes from the Parallax Learn website. then design specific movement for how we wanted the robot to move and act when making decisions during our competition. This required us to test different speeds, and test how long we want the reverse motion and pivots to last since everything is timed base code meaning I tell the servos to reverse for 2-seconds and pivot for half a second.
+
+Once completing the drive system we moved to the sensor testing starting with the black border detection taking priority to do this, we would need to test in the classroom in order to have precise measurements, this is due to the lighting of the classroom playing a huge factor to what readings we get. The QTI sensors measure light being reflected off of the black borders so our reading would be unique to the classroom setting, and the same would go for the color sensor. The light measurements we get from our test would then allow us to program our robot on how to move when detecting these different values. 
+
+After compiling enough measurements to have an average reading of the red, blue, and black colors on the board and in classroom we were then able to start building and combining all of these components into one autonomous robot. 
 
 ## 4. Sensing and Control Strategy
 Write your sensing/control work here...
