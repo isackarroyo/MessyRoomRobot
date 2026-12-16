@@ -4,6 +4,11 @@ Arduino code for an autonomous cube-clearing robot, built for the EGME 456 Messy
 ## 1. Project Introduction
 The Messy Room Competition asks each team to build an autonomous robot that clears cubes from its half of a 4 ft × 4 ft field. The winner was decided by who had fewer cubes left on its half after 60 seconds. The field has a 2 inch black border and is split into red and blue halves. The robot must detect the border and its own half, and it must show an offensive strategy. 
 
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/3927c1ce-ccc0-4cee-81c3-ee44327d2c87" alt="Front view of the robot" width="600" />
+  <br />
+  <em>Front view of the autonomous cube-clearing robot featuring the front plow and servo-mounted ultrasonic sensor.</em>
+</div>
 
 
 ## 2. System Overview
@@ -23,12 +28,25 @@ After compiling enough measurements to have an average reading of the red, blue,
 
 Finally, I added an Ultrasonic sensor on a scanning servo motor as a detection system for opponents' robots. The servo motor was programmed to rotate from 60 to 120 degrees, and stop when the sensor detects and object closer than 30 cm. This would be indicated by a green LED lighting up and would turn off after five missing of the ultrasonic sensors not detecting any object in front of it. I made this accessory code to only to report when an object is detected and to not have any influence over steering or movement of the robot. All of these features would be tested multiple times in different positions and scenarios to ensure our code would allow our robot to work how we wanted it to. 
 
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/917b97f5-2e98-4850-b1d6-4871d767963e" alt="Front view of the robot" width="600" />
+  <br />
+  <em>Side profile illustrating chassis geometry, plow overhang, and wiring layout.</em>
+</div>
+
 ## 4. Sensing and Control Strategy
 When implementing these sensors, I was in charge with recording the initial reading, refining these values so they are clear and differentiable, then coding the navigation and control algorithms for all sensors. The robot would use the QTI, QY-31 color sensor, and the Ultrasonic sensor, and each one would feed a single decision loop on the Arduino. 
 - Border Detection: The two QTI sensors measure how much light the surface reflects, and a higher timing reading means a darker surface. From our classroom readings, I set a separate black threshold for each sensor (250 on the left and 370 on the right) because the two sensors did not read identically. When a QTI reads above its threshold, the robot knows that side is on the black border.
 - Field Color Detection: The color sensor reads red, green and blue light through filters. Instead of comparing raw numbers, the code compares the proportions of the three readings with reference values we measured for red and blue. This keeps the result more stable when lighting changes. A tolerance means black or in-between surfaces register as unknown. At startup the robot takes several readings and votes on its home color, and during the match it reacts only after two readings in a row show the opponent's color, which filters out single bad readings.
 - Opponent Scanning: The ultrasonic sensor on the scanning servo sweeps from 60 to 120 degrees. When it sees an object closer than 30 cm, the servo stops and the LED lights, and it resumes after five missed readings. I wrote it to report only, so it has no influence on steering.
 - Control Priority: The program checks things in order. The 60-second match timer is first, then border detection, then the opponent-color response, then a periodic sweep turn, and otherwise driving forward. Border detection comes first because a robot that leaves the field, and wastes time it risks losing the match, so no other reaction can override it. The reactions are timed. For example, the robot reverses for a set time and then pivots until both QTIs read white.
+
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/35ea19f9-1f2a-45fc-9973-9e1f99ba7a08" alt="Front view of the robot" width="600" />
+  <br />
+  <em>Underside view showing dual QTI border sensors, TCS3200 color sensor, drive servos, and 5-AA battery pack.</em>
+</div>
+
 
 ## 5. Testing and Performance
 Our design goals were for the robot to stay on the field by detecting the black border, identify its home half and the opponent's half, run autonomously for the full 60 seconds after the 3-second start delay, and clear cubes from its side. We tested each system on its own first and then together on the official play board.
